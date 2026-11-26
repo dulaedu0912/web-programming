@@ -20,7 +20,7 @@ render_header('Rooms & stays', 'rooms');
 ?>
 <section class="page-hero rooms-page-hero">
   <p class="eyebrow">SLEEP WELL. WAKE NEAR THE WATER.</p><h1>Your own little<br><em>piece of the coast.</em></h1>
-  <p>Three thoughtful stays. Each one made for slow mornings, sandy feet and one more night.</p>
+  <p>Six thoughtful stays. Each one made for slow mornings, sandy feet and one more night.</p>
 </section>
 <section class="search-panel section-wrap" aria-label="Search room availability">
   <form class="search-form" action="<?= e(app_url('rooms.php')) ?>" method="get">
