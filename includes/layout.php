@@ -27,7 +27,6 @@ function render_header(string $title, string $active = ''): void
     <?php if ($user): ?>
       <?php if ($user['role'] === 'guest'): ?><a class="<?= $active === 'bookings' ? 'active' : '' ?>" href="<?= e(app_url('my-bookings.php')) ?>">My bookings</a><?php endif; ?>
       <?php if ($user['role'] === 'admin'): ?><a href="<?= e(app_url('admin.php')) ?>">Manage</a><?php endif; ?>
-      <span class="nav-greeting">Hello, <?= e(explode(' ', $user['name'])[0]) ?></span>
       <form class="nav-form" action="<?= e(app_url('logout.php')) ?>" method="post"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><button class="nav-link" type="submit">Sign out</button></form>
     <?php else: ?>
       <a href="<?= e(app_url('login.php')) ?>">Sign in</a>
