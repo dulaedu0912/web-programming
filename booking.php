@@ -9,7 +9,17 @@ $stmt->execute([$roomId]);
 $room = $stmt->fetch();
 if (!$room) {
     http_response_code(404);
-    exit('That room is not available.');
+    render_header('Room unavailable');
+    ?>
+    <section class="page-hero compact-hero">
+      <p class="eyebrow">YOUR COASTAL STAY</p>
+      <h1>This room isn't <em>available.</em></h1>
+      <p>Please choose another room from the current availability.</p>
+      <a class="button button-dark" href="<?= e(app_url('rooms.php')) ?>">Browse available rooms <span aria-hidden="true">↗</span></a>
+    </section>
+    <?php
+    render_footer();
+    exit;
 }
 $guestQuery = db()->prepare('SELECT name, email, contact_number FROM users WHERE user_id = ?');
 $guestQuery->execute([current_user()['user_id']]);
@@ -69,8 +79,8 @@ render_header('Request a stay');
       <label>Contact number<input name="guest_contact" type="tel" autocomplete="tel" required maxlength="30" pattern="[0-9+() .-]{7,20}" value="<?= e($_POST['guest_contact'] ?? $guest['contact_number']) ?>"></label>
       <div class="form-two"><label>Check in<input type="date" name="check_in" min="<?= e(date('Y-m-d')) ?>" required value="<?= e($_POST['check_in'] ?? '') ?>"></label><label>Check out<input type="date" name="check_out" min="<?= e(date('Y-m-d', strtotime('+1 day'))) ?>" required value="<?= e($_POST['check_out'] ?? '') ?>"></label></div>
       <label>Number of guests<select name="guests" required><?php for ($i = 1; $i <= (int) $room['max_guests']; $i++): ?><option value="<?= $i ?>" <?= (int) ($_POST['guests'] ?? 1) === $i ? 'selected' : '' ?>><?= $i ?> guest<?= $i > 1 ? 's' : '' ?></option><?php endfor; ?></select></label>
-      <div class="price-estimate" aria-live="polite"><span>Estimated total <small data-night-count>Choose your dates</small></span><strong data-total><?= money(0) ?></strong></div>
-      <p class="muted small-copy">No payment is collected online. Your request is confirmed by the villa team.</p>
+      <div class="price-estimate" aria-live="polite"><span>Estimated total <small data-night-count>Choose your dates</small></span><strong data-total>—</strong></div>
+      <p class="muted small-copy">No payment is collected online. The villa team will review your request.</p>
       <button class="button button-dark button-wide" type="submit">Send booking request <span aria-hidden="true">↗</span></button>
     </form>
   </div>

@@ -12,13 +12,13 @@ render_header('My bookings', 'bookings');
   <?php if ($bookings): ?>
     <?php foreach ($bookings as $booking): ?>
     <article class="booking-item">
-      <div class="booking-item-image"><img src="<?= e($booking['image_url']) ?>" alt="<?= e($booking['room_name']) ?>"></div>
+      <div class="booking-item-image"><img src="<?= e($booking['image_url']) ?>" alt="<?= e($booking['room_name']) ?>" width="190" height="140" loading="lazy" decoding="async"></div>
       <div class="booking-item-details"><p class="eyebrow">BOOKING #<?= (int) $booking['booking_id'] ?></p><h2><?= e($booking['room_name']) ?></h2><p><?= e(date('M j, Y', strtotime($booking['check_in']))) ?> – <?= e(date('M j, Y', strtotime($booking['check_out']))) ?> · <?= (int) $booking['guests'] ?> guest<?= (int) $booking['guests'] === 1 ? '' : 's' ?></p><span class="status status-<?= e($booking['booking_status']) ?>"><?= ucfirst(e($booking['booking_status'])) ?></span></div>
       <div class="booking-item-action"><strong><?= money($booking['total_amount']) ?></strong><small><?= nights_between($booking['check_in'], $booking['check_out']) ?> nights</small>
         <?php if ($booking['booking_status'] === 'pending'): ?><form method="post" action="<?= e(app_url('cancel-booking.php')) ?>" data-confirm="Cancel this booking request?"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="booking_id" value="<?= (int) $booking['booking_id'] ?>"><button class="text-link cancel-link" type="submit">Cancel request</button></form><?php endif; ?>
       </div>
     </article>
     <?php endforeach; ?>
-  <?php else: ?><div class="empty-state"><span>⌂</span><h2>No bookings yet</h2><p>Your coast-side escape is still out there.</p><a class="button button-dark" href="<?= e(app_url('rooms.php')) ?>">Explore rooms <span aria-hidden="true">↗</span></a></div><?php endif; ?>
+  <?php else: ?><div class="empty-state"><span aria-hidden="true">⌂</span><h2>No bookings yet</h2><p>Your coast-side escape is still out there.</p><a class="button button-dark" href="<?= e(app_url('rooms.php')) ?>">Explore rooms <span aria-hidden="true">↗</span></a></div><?php endif; ?>
 </section>
 <?php render_footer(); ?>

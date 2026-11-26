@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const formatDate = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
   const menuToggle = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('.main-nav');
   if (menuToggle && navigation) {
@@ -22,19 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const nightCount = form.querySelector('[data-night-count]');
     const price = Number(form.dataset.price);
     const currency = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 0 });
-    const formatDate = (date) => {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, '0');
-      const day = String(date.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    };
 
     const updateEstimate = () => {
       const start = new Date(`${checkIn.value}T00:00:00`);
       const end = new Date(`${checkOut.value}T00:00:00`);
       const nights = Math.round((end - start) / 86400000);
       if (!Number.isFinite(nights) || nights < 1) {
-        total.textContent = 'LKR 0';
+        total.textContent = '—';
         nightCount.textContent = 'Choose your dates';
         return;
       }

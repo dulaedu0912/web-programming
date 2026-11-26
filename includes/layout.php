@@ -14,18 +14,18 @@ function render_header(string $title, string $active = ''): void
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(app_url('assets/css/site.css')) ?>?v=<?= (int) filemtime(__DIR__ . '/../assets/css/site.css') ?>">
+  <link rel="stylesheet" href="<?= e(app_url('assets/css/site.css')) ?>?v=<?= hash_file('crc32b', __DIR__ . '/../assets/css/site.css') ?>">
   <script src="<?= e(app_url('assets/js/site.js')) ?>" defer></script>
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="<?= e(app_url()) ?>"><span class="brand-mark" aria-hidden="true">T</span><span>Tide <i>&</i> Timber<small>MIRISSA · SRI LANKA</small></span></a>
-  <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="main-nav" aria-label="Main navigation">
+  <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-nav" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
     <a class="<?= $active === 'home' ? 'active' : '' ?>" href="<?= e(app_url()) ?>">The villa</a>
     <a class="<?= $active === 'rooms' ? 'active' : '' ?>" href="<?= e(app_url('rooms.php')) ?>">Stay with us</a>
     <?php if ($user): ?>
-      <a class="<?= $active === 'bookings' ? 'active' : '' ?>" href="<?= e(app_url('my-bookings.php')) ?>">My bookings</a>
+      <?php if ($user['role'] === 'guest'): ?><a class="<?= $active === 'bookings' ? 'active' : '' ?>" href="<?= e(app_url('my-bookings.php')) ?>">My bookings</a><?php endif; ?>
       <?php if ($user['role'] === 'admin'): ?><a href="<?= e(app_url('admin.php')) ?>">Manage</a><?php endif; ?>
       <span class="nav-greeting">Hello, <?= e(explode(' ', $user['name'])[0]) ?></span>
       <form class="nav-form" action="<?= e(app_url('logout.php')) ?>" method="post"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><button class="nav-link" type="submit">Sign out</button></form>
@@ -59,15 +59,15 @@ function render_footer(): void
 function room_card(array $room): void
 {
     ?>
-<article class="room-card">
+<article class="room-card" id="room-<?= (int) $room['room_id'] ?>">
   <a class="room-image" href="<?= e(app_url('rooms.php')) ?>#room-<?= (int) $room['room_id'] ?>">
-    <img src="<?= e($room['image_url']) ?>" alt="<?= e($room['room_name']) ?>">
+    <img src="<?= e($room['image_url']) ?>" alt="<?= e($room['room_name']) ?>" width="1000" height="667" loading="lazy" decoding="async">
     <span class="room-tag"><?= e($room['room_type']) ?></span>
   </a>
   <div class="room-card-content">
     <div class="room-card-heading"><h3><?= e($room['room_name']) ?></h3><span><?= money($room['price_per_night']) ?><small> / night</small></span></div>
     <p><?= e($room['description']) ?></p>
-    <div class="room-card-meta"><span>◉ Sleeps <?= (int) $room['max_guests'] ?></span><span><?= e($room['facilities']) ?></span></div>
+    <div class="room-card-meta"><span>Sleeps up to <?= (int) $room['max_guests'] ?></span><span><?= e($room['facilities']) ?></span></div>
     <a class="text-link" href="<?= e(app_url('booking.php')) ?>?room_id=<?= (int) $room['room_id'] ?>">Choose this room <span aria-hidden="true">↗</span></a>
   </div>
 </article>

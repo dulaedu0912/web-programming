@@ -90,7 +90,7 @@ $editing = null;
 foreach ($rooms as $candidate) if ((int) $candidate['room_id'] === $editRoom) $editing = $candidate;
 render_header('Villa management');
 ?>
-<section class="admin-heading section-wrap"><div><p class="eyebrow">VILLA OPERATIONS</p><h1>Welcome back, <em><?= e(explode(' ', current_user()['name'])[0]) ?>.</em></h1></div><span class="admin-label">ADMIN DASHBOARD</span></section>
+<section class="admin-heading section-wrap"><div><p class="eyebrow">VILLA OPERATIONS</p><h1>Manage the <em>villa.</em></h1></div><span class="admin-label">ADMIN DASHBOARD</span></section>
 <section class="admin-content section-wrap">
   <div class="stats-row"><article><span>Total bookings</span><strong><?= (int) ($counts['all_bookings'] ?? 0) ?></strong></article><article><span>Awaiting response</span><strong><?= (int) ($counts['pending_count'] ?? 0) ?></strong></article><article><span>Confirmed stays</span><strong><?= (int) ($counts['confirmed_count'] ?? 0) ?></strong></article></div>
   <section class="admin-section" id="reservations"><div class="section-heading"><div><p class="eyebrow">GUEST STAYS</p><h2>Reservations</h2></div></div>

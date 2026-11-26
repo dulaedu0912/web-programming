@@ -10,7 +10,7 @@ render_header('A slower kind of coastal escape', 'home');
     <h1>Come for the coast.<br><em>Stay for the feeling.</em></h1>
     <p class="hero-description">A laid-back hideaway tucked between the palms and the Indian Ocean. Find your pace in Mirissa, Sri Lanka.</p>
     <a class="button button-light" href="<?= e(app_url('rooms.php')) ?>">Find your room <span aria-hidden="true">↗</span></a>
-    <div class="hero-note"><span class="note-stars" aria-label="Five out of five stars">★★★★★</span><span>Thoughtful stays, a few steps from the sea</span></div>
+    <div class="hero-note">A five-minute stroll from Mirissa's shore</div>
   </div>
   <div class="hero-image" role="img" aria-label="Tropical beach and palm trees in southern Sri Lanka">
     <div class="image-caption"><span>05°56' N · 80°27' E</span><span>Mirissa, Sri Lanka</span></div>
@@ -20,9 +20,9 @@ render_header('A slower kind of coastal escape', 'home');
   <p class="eyebrow">A PLACE TO EXHALE</p>
   <div class="intro-grid"><h2>Not just a room.<br><em>A softer rhythm.</em></h2><p>Wake to the sound of the surf. Take breakfast beneath the palms. Spend the afternoon exactly where you want to be. At Tide & Timber, the best plans are the ones you don't make.</p></div>
   <div class="feature-row">
-    <article><span class="feature-icon">⌁</span><h3>Sea, just there</h3><p>A five-minute stroll takes you from your door to the sand.</p></article>
-    <article><span class="feature-icon">✳</span><h3>Made for unwinding</h3><p>Shaded garden corners, an open-air pool and room to breathe.</p></article>
-    <article><span class="feature-icon">↗</span><h3>Rooted in the south</h3><p>Local breakfasts, thoughtful hosts and a real sense of place.</p></article>
+    <article><span class="feature-icon" aria-hidden="true">⌁</span><h3>Sea, just there</h3><p>A five-minute stroll takes you from your door to the sand.</p></article>
+    <article><span class="feature-icon" aria-hidden="true">✳</span><h3>Made for unwinding</h3><p>Shaded garden corners, an open-air pool and room to breathe.</p></article>
+    <article><span class="feature-icon" aria-hidden="true">↗</span><h3>Rooted in the south</h3><p>Local breakfasts, thoughtful hosts and a real sense of place.</p></article>
   </div>
 </section>
 <section class="rooms-preview section-wrap">
