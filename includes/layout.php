@@ -14,7 +14,7 @@ function render_header(string $title, string $active = ''): void
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(app_url('assets/css/site.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_url('assets/css/site.css')) ?>?v=<?= (int) filemtime(__DIR__ . '/../assets/css/site.css') ?>">
   <script src="<?= e(app_url('assets/js/site.js')) ?>" defer></script>
 </head>
 <body>

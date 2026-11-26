@@ -7,16 +7,14 @@ render_header('A slower kind of coastal escape', 'home');
 <section class="hero">
   <div class="hero-copy">
     <p class="eyebrow"><span></span> YOUR LITTLE CORNER OF THE SOUTH</p>
-    <h1>Come for the<br>coast. <em>Stay for</em><br>the feeling.</h1>
+    <h1>Come for the coast.<br><em>Stay for the feeling.</em></h1>
     <p class="hero-description">A laid-back hideaway tucked between the palms and the Indian Ocean. Find your pace in Mirissa, Sri Lanka.</p>
-    <a class="button button-dark" href="<?= e(app_url('rooms.php')) ?>">Find your room <span aria-hidden="true">↗</span></a>
+    <a class="button button-light" href="<?= e(app_url('rooms.php')) ?>">Find your room <span aria-hidden="true">↗</span></a>
     <div class="hero-note"><span class="note-stars" aria-label="Five out of five stars">★★★★★</span><span>Thoughtful stays, a few steps from the sea</span></div>
   </div>
   <div class="hero-image" role="img" aria-label="Tropical beach and palm trees in southern Sri Lanka">
     <div class="image-caption"><span>05°56' N · 80°27' E</span><span>Mirissa, Sri Lanka</span></div>
-    <div class="sun-stamp">SLOW<br>DOWN<span>↘</span></div>
   </div>
-  <div class="hero-side-label">INDIAN OCEAN · SOUTHERN PROVINCE</div>
 </section>
 <section class="intro section-wrap">
   <p class="eyebrow">A PLACE TO EXHALE</p>
