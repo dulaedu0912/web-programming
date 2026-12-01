@@ -16,9 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $imageUrl = trim((string) ($_POST['image_url'] ?? ''));
         $price = filter_var($_POST['price_per_night'] ?? null, FILTER_VALIDATE_FLOAT);
         $maxGuests = filter_var($_POST['max_guests'] ?? null, FILTER_VALIDATE_INT);
-        $imageHost = strtolower((string) parse_url($imageUrl, PHP_URL_HOST));
-        if ($roomName === '' || strlen($roomName) > 120 || $roomType === '' || strlen($roomType) > 60 || $description === '' || $facilities === '' || strlen($facilities) > 255 || strlen($imageUrl) > 500 || !filter_var($imageUrl, FILTER_VALIDATE_URL) || parse_url($imageUrl, PHP_URL_SCHEME) !== 'https' || $imageHost !== 'images.unsplash.com' || $price === false || $price <= 0 || $price > 99999999.99 || $maxGuests === false || $maxGuests < 1 || $maxGuests > 12) {
-            flash('error', 'Check the room details: use a valid Unsplash image URL, positive price, and capacity of 1–12.');
+        $roomImageOptions = room_image_options();
+        if ($roomName === '' || strlen($roomName) > 120 || $roomType === '' || strlen($roomType) > 60 || $description === '' || $facilities === '' || strlen($facilities) > 255 || !isset($roomImageOptions[$imageUrl]) || $price === false || $price <= 0 || $price > 99999999.99 || $maxGuests === false || $maxGuests < 1 || $maxGuests > 12) {
+            flash('error', 'Check the room details: choose a local room photo, enter a positive price, and set capacity from 1–12.');
         } elseif ($roomId > 0) {
             $stmt = $pdo->prepare('UPDATE rooms SET room_name=?, room_type=?, description=?, facilities=?, image_url=?, price_per_night=?, max_guests=? WHERE room_id=?');
             $stmt->execute([$roomName, $roomType, $description, $facilities, $imageUrl, $price, $maxGuests, $roomId]);
@@ -88,6 +88,7 @@ $counts = $pdo->query("SELECT COUNT(*) AS all_bookings, SUM(booking_status='pend
 $editRoom = isset($_GET['edit']) ? (int) $_GET['edit'] : 0;
 $editing = null;
 foreach ($rooms as $candidate) if ((int) $candidate['room_id'] === $editRoom) $editing = $candidate;
+$editingImage = $editing ? room_image_path($editing['image_url']) : '';
 render_header('Villa management');
 ?>
 <section class="admin-heading section-wrap"><div><p class="eyebrow">VILLA OPERATIONS</p><h1>Manage the <em>villa.</em></h1></div><span class="admin-label">ADMIN DASHBOARD</span></section>
@@ -102,7 +103,7 @@ render_header('Villa management');
   <div class="room-editor"><p class="eyebrow"><?= $editing ? 'UPDATE ACCOMMODATION' : 'ADD TO YOUR VILLA' ?></p><h3><?= $editing ? 'Edit room' : 'Add a room' ?></h3>
   <form method="post" class="stack-form admin-room-form"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="save_room"><input type="hidden" name="room_id" value="<?= (int) ($editing['room_id'] ?? 0) ?>">
     <div class="form-two"><label>Room name<input name="room_name" required value="<?= e($editing['room_name'] ?? '') ?>"></label><label>Room type<input name="room_type" required value="<?= e($editing['room_type'] ?? '') ?>"></label></div>
-    <label>Description<textarea name="description" rows="2" required><?= e($editing['description'] ?? '') ?></textarea></label><div class="form-two"><label>Facilities<input name="facilities" required value="<?= e($editing['facilities'] ?? '') ?>"></label><label>Image URL<input name="image_url" type="url" required value="<?= e($editing['image_url'] ?? '') ?>"></label></div>
+    <label>Description<textarea name="description" rows="2" required><?= e($editing['description'] ?? '') ?></textarea></label><div class="form-two"><label>Facilities<input name="facilities" required value="<?= e($editing['facilities'] ?? '') ?>"></label><label>Room photo<select name="image_url" required><option value="" disabled <?= $editing ? '' : 'selected' ?>>Choose a local photo</option><?php foreach (room_image_options() as $path => $label): ?><option value="<?= e($path) ?>" <?= $editingImage === $path ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?></select></label></div>
     <div class="form-two"><label>Price per night (LKR)<input name="price_per_night" type="number" min="1" step="1" required value="<?= e((string) ($editing['price_per_night'] ?? '')) ?>"></label><label>Maximum guests<input name="max_guests" type="number" min="1" max="12" required value="<?= e((string) ($editing['max_guests'] ?? '2')) ?>"></label></div>
     <div class="inline-actions"><button class="button button-dark" type="submit"><?= $editing ? 'Save changes' : 'Add room' ?> <span aria-hidden="true">↗</span></button><?php if ($editing): ?><a class="text-link" href="<?= e(app_url('admin.php#rooms')) ?>">Stop editing</a><?php endif; ?></div>
   </form></div></section>

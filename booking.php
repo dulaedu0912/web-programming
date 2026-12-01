@@ -84,6 +84,6 @@ render_header('Request a stay');
       <button class="button button-dark button-wide" type="submit">Send booking request <span aria-hidden="true">↗</span></button>
     </form>
   </div>
-  <aside class="booking-summary"><div class="summary-image"><img src="<?= e($room['image_url']) ?>" alt="<?= e($room['room_name']) ?>"></div><p class="eyebrow"><?= e($room['room_type']) ?> · MIRISSA</p><h2><?= e($room['room_name']) ?></h2><p><?= e($room['description']) ?></p><div class="summary-details"><span>Sleeps up to <?= (int) $room['max_guests'] ?></span><strong><?= money($room['price_per_night']) ?> <small>/ night</small></strong></div><p class="muted"><?= e($room['facilities']) ?></p></aside>
+  <aside class="booking-summary"><div class="summary-image"><img src="<?= e(room_image_url($room['image_url'])) ?>" alt="<?= e($room['room_name']) ?>"></div><p class="eyebrow"><?= e($room['room_type']) ?> · MIRISSA</p><h2><?= e($room['room_name']) ?></h2><p><?= e($room['description']) ?></p><div class="summary-details"><span>Sleeps up to <?= (int) $room['max_guests'] ?></span><strong><?= money($room['price_per_night']) ?> <small>/ night</small></strong></div><p class="muted"><?= e($room['facilities']) ?></p></aside>
 </section>
 <?php render_footer(); ?>

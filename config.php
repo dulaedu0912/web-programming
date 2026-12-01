@@ -12,7 +12,7 @@ session_start();
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' https://images.unsplash.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
 if ($secureCookie) {
     header('Strict-Transport-Security: max-age=31536000');
 }
@@ -36,6 +36,50 @@ function app_url(string $path = ''): string
         $base = '';
     }
     return $base . '/' . ltrim($path, '/');
+}
+
+function room_image_options(): array
+{
+    return [
+        'assets/images/rooms/palm-room.jpg' => 'The Palm Room',
+        'assets/images/rooms/tide-suite.jpg' => 'The Tide Suite',
+        'assets/images/rooms/timber-house.jpg' => 'The Timber House',
+        'assets/images/rooms/dune-bungalow.jpg' => 'The Dune Bungalow',
+        'assets/images/rooms/seabreeze-loft.jpg' => 'The Seabreeze Loft',
+        'assets/images/rooms/coral-garden-villa.jpg' => 'The Coral Garden Villa',
+    ];
+}
+
+function room_image_path(?string $image): string
+{
+    $image = trim($image ?? '');
+    $options = room_image_options();
+    if (isset($options[$image])) {
+        return $image;
+    }
+
+    $legacyImages = [
+        'photo-1611892440504-42a792e24d32' => 'assets/images/rooms/palm-room.jpg',
+        'photo-1618221195710-dd6b41faaea6' => 'assets/images/rooms/tide-suite.jpg',
+        'photo-1600210492486-724fe5c67fb0' => 'assets/images/rooms/timber-house.jpg',
+        'photo-1590490360182-c33d57733427' => 'assets/images/rooms/dune-bungalow.jpg',
+        'photo-1616486338812-3dadae4b4ace' => 'assets/images/rooms/seabreeze-loft.jpg',
+        'photo-1600607687939-ce8a6c25118c' => 'assets/images/rooms/coral-garden-villa.jpg',
+    ];
+    $imageName = basename((string) parse_url($image, PHP_URL_PATH));
+    foreach ($legacyImages as $photoId => $localPath) {
+        if (strpos($imageName, $photoId) === 0) {
+            return $localPath;
+        }
+    }
+
+    error_log('Unrecognized room image; using the local default room photo.');
+    return 'assets/images/rooms/palm-room.jpg';
+}
+
+function room_image_url(?string $image): string
+{
+    return app_url(room_image_path($image));
 }
 
 function db(): PDO

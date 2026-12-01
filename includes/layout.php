@@ -60,7 +60,7 @@ function room_card(array $room): void
     ?>
 <article class="room-card" id="room-<?= (int) $room['room_id'] ?>">
   <a class="room-image" href="<?= e(app_url('rooms.php')) ?>#room-<?= (int) $room['room_id'] ?>">
-    <img src="<?= e($room['image_url']) ?>" alt="<?= e($room['room_name']) ?>" width="1000" height="667" loading="lazy" decoding="async">
+    <img src="<?= e(room_image_url($room['image_url'])) ?>" alt="<?= e($room['room_name']) ?>" width="1000" height="667" loading="lazy" decoding="async">
     <span class="room-tag"><?= e($room['room_type']) ?></span>
   </a>
   <div class="room-card-content">
