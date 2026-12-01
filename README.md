@@ -46,9 +46,11 @@ assets/js/site.js          Menu, date checks and price estimate
 booking.php                Booking request and server-side validation
 config.php                 Sessions, PDO connection and shared helpers
 db_structure.sql           Schema, indexes, constraints and seed data
+ER_Diagram.pdf             One-page database ER diagram
 includes/layout.php        Shared page layout and room cards
 login.php, register.php    Guest and admin authentication entry points
 my-bookings.php            Guest booking history
+Project_Report.pdf         IT1208 project report (five pages)
 rooms.php                  Room listings and availability search
 ```
 
